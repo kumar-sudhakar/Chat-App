@@ -6,7 +6,6 @@ A full-stack real-time chat application built using the MERN stack and Socket.IO
 
 - **Live Website:** [QuickChat](https://chat-app-bice-nine-o2e54n0h8h.vercel.app/)
 - **Backend API:** [Chat App Backend](https://chat-app-1h51.onrender.com)
-- **Backend Status:** [Check Backend Status](https://chat-app-1h51.onrender.com/api/status)
 
 ## 🚀 Features
 
