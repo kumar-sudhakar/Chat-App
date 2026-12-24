@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import Sidebar from "../components/SideBar";
 import ChatContainer from "../components/ChatContainer";
-import RightSidebar from "../components/RightSidebar";
+import RightSidebar from "../components/RightSideBar";
 import { ChatContext } from "../../context/ChatContext";
 
 const HomePage = () => {
