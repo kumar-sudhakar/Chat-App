@@ -12,13 +12,21 @@ import messageRouter from "./routes/messageRoutes.js";
 const app = express();
 const server = http.createServer(app);
 
-// Middleware
+const PORT = process.env.PORT || 5000;
+
 app.use(express.json({ limit: "4mb" }));
-app.use(cors());
+
+app.use(
+    cors({
+        origin: process.env.CLIENT_URL || "*",
+        methods: ["GET", "POST", "PUT", "DELETE"],
+        credentials: true,
+    })
+);
 
 // API status
-app.use("/api/status", (req, res) => {
-    res.send("Server is live");
+app.get("/api/status", (req, res) => {
+    res.status(200).send("Chat App Server is running");
 });
 
 // API routes
@@ -28,15 +36,15 @@ app.use("/api/messages", messageRouter);
 // Socket.IO setup
 export const io = new Server(server, {
     cors: {
-        origin: "*",
+        origin: process.env.CLIENT_URL || "*",
         methods: ["GET", "POST"],
+        credentials: true,
     },
 });
 
-// Store online users
+// Online users
 export const userSocketMap = {};
 
-// Socket connection
 io.on("connection", (socket) => {
     const userId = socket.handshake.query.userId;
 
@@ -46,42 +54,30 @@ io.on("connection", (socket) => {
     }
 
     console.log("User Connected:", userId);
-    console.log("Socket ID:", socket.id);
 
-    // Add user to online users
     userSocketMap[userId] = socket.id;
 
-    // Send updated online users list
     io.emit("getOnlineUsers", Object.keys(userSocketMap));
 
-    // Handle disconnect
     socket.on("disconnect", () => {
         console.log("User Disconnected:", userId);
 
-        // Remove user only if this is their current socket
         if (userSocketMap[userId] === socket.id) {
             delete userSocketMap[userId];
         }
 
-        // Update online users list
         io.emit("getOnlineUsers", Object.keys(userSocketMap));
     });
 });
 
 // Start server
-const PORT = process.env.PORT || 5000;
-
 const startServer = async () => {
     try {
         await connectDB();
 
-        if (process.env.NODE_ENV !== "production") {
-            server.listen(PORT, () => {
-                console.log(
-                    `Server is running on PORT: ${PORT} => http://localhost:${PORT}/api/status`
-                );
-            });
-        }
+        server.listen(PORT, "0.0.0.0", () => {
+            console.log(`Chat App Server running on port ${PORT}`);
+        });
     } catch (error) {
         console.error("Server startup error:", error);
         process.exit(1);
