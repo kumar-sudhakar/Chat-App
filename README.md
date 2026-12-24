@@ -2,6 +2,12 @@
 
 A full-stack real-time chat application built using the MERN stack and Socket.IO. Users can create accounts, log in, communicate through real-time messaging, see online users, and manage their profiles.
 
+## 🌐 Live Demo
+
+- **Live Website:** [QuickChat](https://chat-app-bice-nine-o2e54n0h8h.vercel.app/)
+- **Backend API:** [Chat App Backend](https://chat-app-1h51.onrender.com)
+- **Backend Status:** [Check Backend Status](https://chat-app-1h51.onrender.com/api/status)
+
 ## 🚀 Features
 
 - **User Authentication** – Secure user registration and login.
@@ -93,6 +99,7 @@ JWT_SECRET=your_jwt_secret
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+CLIENT_URL=http://localhost:5173
 ```
 
 Start the backend:
@@ -142,6 +149,7 @@ Configure the following environment variables before running the application:
 | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret |
+| `CLIENT_URL` | Frontend URL allowed by backend CORS |
 | `VITE_BACKEND_URL` | Backend API URL for frontend |
 
 **Important:** Never commit your `.env` files or expose API secrets publicly.
