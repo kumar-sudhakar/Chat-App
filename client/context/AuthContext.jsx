@@ -16,6 +16,28 @@ export const AuthProvider = ({ children }) => {
     const [onlineUsers, setOnlineUsers] = useState([]);
     const [socket, setSocket] = useState(null);
 
+    // Check backend connection
+    useEffect(() => {
+        const checkBackend = async () => {
+            try {
+                if (!backendUrl) {
+                    throw new Error("VITE_BACKEND_URL is missing");
+                }
+
+                const { data } = await axios.get("/api/status");
+
+                console.log("✅ Backend Connected Successfully:", data);
+            } catch (error) {
+                console.error(
+                    "❌ Backend Connection Failed:",
+                    error.response?.data || error.message
+                );
+            }
+        };
+
+        checkBackend();
+    }, []);
+
     // Check logged-in user
     const checkAuth = async () => {
         try {
@@ -119,7 +141,11 @@ export const AuthProvider = ({ children }) => {
         setSocket(newSocket);
 
         newSocket.on("connect", () => {
-            console.log("Socket connected:", newSocket.id);
+            console.log("✅ Socket Connected Successfully:", newSocket.id);
+        });
+
+        newSocket.on("connect_error", (error) => {
+            console.error("❌ Socket Connection Failed:", error.message);
         });
 
         newSocket.on("getOnlineUsers", (userIds) => {
@@ -127,8 +153,8 @@ export const AuthProvider = ({ children }) => {
             setOnlineUsers(userIds.map(String));
         });
 
-        newSocket.on("disconnect", () => {
-            console.log("Socket disconnected");
+        newSocket.on("disconnect", (reason) => {
+            console.log("Socket disconnected:", reason);
         });
 
         return () => {
