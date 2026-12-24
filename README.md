@@ -1,78 +1,167 @@
-# 💬 Chat App
+# Chat App – Real-Time Messaging Application
 
-**A modern, responsive real-time chat interface built with React, Vite, and Tailwind CSS.**
+A full-stack real-time chat application built using the MERN stack and Socket.IO. Users can create accounts, log in, communicate through real-time messaging, see online users, and manage their profiles.
 
- 
-## ✨ Features
+## 🚀 Features
 
-* 💬 **Dynamic Layout System:** Responsive multi-column layout featuring an active user list, main chat container, and details panel that dynamically toggles based on user selection.
-* 🎨 **Glassmorphic UI:** Modern visual aesthetics styled with Tailwind CSS, backdrop filters, rounded viewports, and custom borders.
-* 🔐 **Authentication & Profile:** Dedicated views for user login, registration, and profile customization.
-* ⚡ **Ultra-Fast Development:** Instant Hot Module Replacement (HMR) and optimized build setup powered by Vite.
-
----
+- **User Authentication** – Secure user registration and login.
+- **Real-Time Messaging** – Send and receive messages instantly using Socket.IO.
+- **Online Status** – View which users are currently online.
+- **User Profiles** – Update profile information and profile pictures.
+- **Image Uploads** – Upload and manage profile images using Cloudinary.
+- **Chat Interface** – Clean and responsive messaging interface.
+- **Message History** – Store and retrieve conversations from MongoDB.
+- **Protected Routes** – Secure APIs using JWT authentication.
+- **Responsive UI** – Designed for a smooth experience across devices.
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Framework** | React.js (Hooks, Functional Components) |
-| **Styling** | Tailwind CSS |
-| **Bundler & Build Tool** | Vite |
-| **Linting & Tooling** | Oxlint (`.oxlintrc.json`), ESLint |
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- Socket.IO Client
+- Axios
+- React Router DOM
+- React Hot Toast
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- Socket.IO
+- JSON Web Token (JWT)
+- Bcrypt
+- Cloudinary
+
+## 📁 Project Structure
+
+```text
+Chat-App/
+│
+├── client/
+│   ├── context/
+│   │   ├── AuthContext.jsx
+│   │   └── ChatContext.jsx
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── index.html
+│
+├── server/
+│   ├── controllers/
+│   ├── lib/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   ├── package.json
+│   └── vercel.json
+│
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/kumar-sudhakar/Chat-App.git
+cd Chat-App
+```
+
+### 2. Setup Backend
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the `server` directory:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
+
+Start the backend:
+
+```bash
+npm run server
+```
+
+### 3. Setup Frontend
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+```
+
+Create a `.env` file inside the `client` directory:
+
+```env
+VITE_BACKEND_URL=http://localhost:5000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+### 4. Open the Application
+
+Visit:
+
+```text
+http://localhost:5173
+```
+
+## 🔐 Environment Variables
+
+Configure the following environment variables before running the application:
+
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port |
+| `MONGODB_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret key for JWT authentication |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
+| `VITE_BACKEND_URL` | Backend API URL for frontend |
+
+**Important:** Never commit your `.env` files or expose API secrets publicly.
+
+## 💬 How It Works
+
+1. Users register or log in to their accounts.
+2. JWT authentication secures user sessions.
+3. Socket.IO manages real-time communication.
+4. Online users are tracked through active socket connections.
+5. Messages are stored in MongoDB.
+6. Cloudinary handles profile image uploads.
+
+## 👨‍💻 Author
+
+**Sudhakar Kumar**
+
+- GitHub: [@kumar-sudhakar](https://github.com/kumar-sudhakar)
+- LinkedIn: [Sudhakar Kumar](https://linkedin.com/in/sudhakar-kumar-a23268349)
 
 ---
 
-## 📂 Project Structure
-
-```text
-Chat App/
-├── client/
-│   ├── public/             # Static public assets
-│   ├── src/
-│   │   ├── assets/         # App icons, vectors, and imagery
-│   │   ├── components/     # Modular view components
-│   │   │   ├── ChatContainer.jsx   # Active chat feed & message input
-│   │   │   ├── RightSidebar.jsx    # User details & media panel
-│   │   │   └── Sidebar.jsx         # Conversations list & search
-│   │   ├── lib/
-│   │   │   └── utils.js    # Utility and helper functions
-│   │   ├── pages/          # Application views
-│   │   │   ├── HomePage.jsx        # Core three-column chat dashboard
-│   │   │   ├── LoginPage.jsx       # User authentication screen
-│   │   │   └── ProfilePage.jsx     # User settings and profile management
-│   │   ├── App.jsx         # Top-level routing and state container
-│   │   ├── index.css       # Global styles and Tailwind directives
-│   │   └── main.jsx        # Client entry point
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   └── .oxlintrc.json
-└── README.md
-🚀 Getting Started
-Prerequisites
-Ensure you have Node.js (v18 or higher) and npm installed on your system.
-
-Installation
-Clone the repository:
-
-Bash
-git clone [https://github.com/your-username/chat-app.git](https://github.com/your-username/chat-app.git)
-cd "Chat App/client"
-Install dependencies:
-
-Bash
-npm install
-Start the development server:
-
-Bash
-npm run dev
-Access the application:
-Open http://localhost:5173 in your browser.
-
-📦 Build & Production
-To compile an optimized static bundle for production:
-
-Bash
-npm run build
-To preview the generated production build locally:
+⭐ If you find this project useful, consider giving it a star!
